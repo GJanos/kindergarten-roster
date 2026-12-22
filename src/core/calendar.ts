@@ -17,9 +17,11 @@ export function weekday(date: string): number {
 }
 
 // ── Hungarian calendar, updated yearly by a push ─────────────────────────────
-// Sources: Mt. 102. § (public holidays); NGM rest-day decree for 2026
-// (Jan 2, Aug 21, Dec 24 off; Jan 10, Aug 8, Dec 12 worked); tanév rendje 2026/2027.
-// The 2027 rest-day decree is due by 2026-10-31: add its days here when it appears.
+// Sources: Mt. 102. § (public holidays, Dec 24 among them since 2026-11-14, so Dec 12 is no
+// longer worked for it); NGM rest-day decree for 2026 (Jan 2, Aug 21 off; Jan 10, Aug 8 worked);
+// tanév rendje 2026/2027.
+// No rest-day decree for 2027 as of 2026-12-22, and none is likely: no holiday falls on a Tuesday
+// or Thursday. If one appears, add its days here.
 
 /** Weekday rest days: public holidays and bridge days. Weekends need not be listed. */
 export const HOLIDAYS: ReadonlySet<string> = new Set([
@@ -40,14 +42,12 @@ export const HOLIDAYS: ReadonlySet<string> = new Set([
   '2027-03-29',
   '2027-05-17',
   '2027-08-20',
+  '2027-11-01',
+  '2027-12-24',
 ])
 
 /** Saturdays worked in exchange for a bridge day. They use the Friday shift times. */
-export const WORKING_SATURDAYS: ReadonlySet<string> = new Set([
-  '2026-01-10',
-  '2026-08-08',
-  '2026-12-12',
-])
+export const WORKING_SATURDAYS: ReadonlySet<string> = new Set(['2026-01-10', '2026-08-08'])
 
 /** School breaks, inclusive: the weeks she builds a roster for. */
 export const SCHOOL_BREAKS: readonly { from: string; to: string }[] = [

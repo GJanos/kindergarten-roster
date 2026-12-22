@@ -29,8 +29,18 @@ describe('the Hungarian calendar', () => {
     expect(isWorkingDay('2026-10-26')).toBe(true)
     expect(isWorkingDay('2026-10-23')).toBe(false) // national holiday
     expect(isWorkingDay('2026-10-24')).toBe(false) // Saturday
-    expect(isWorkingDay('2026-12-12')).toBe(true) // worked for Christmas Eve
-    expect(isWorkingDay('2026-12-24')).toBe(false) // bridge day
+    expect(isWorkingDay('2026-08-08')).toBe(true) // worked for Aug 21
+  })
+
+  it('has Christmas Eve as a public holiday, with no Saturday worked for it', () => {
+    expect(isWorkingDay('2026-12-24')).toBe(false)
+    expect(isWorkingDay('2026-12-12')).toBe(false)
+    expect(isWorkingDay('2027-12-24')).toBe(false)
+  })
+
+  it('skips All Saints Day when it falls on a weekday', () => {
+    expect(isWorkingDay('2027-11-01')).toBe(false)
+    expect(isWorkingDay('2027-11-02')).toBe(true)
   })
 
   it('builds the period of a week', () => {
@@ -40,13 +50,13 @@ describe('the Hungarian calendar', () => {
     })
     expect(periodForWeek('2026-10-19').days).toHaveLength(4)
     expect(periodForWeek('2026-12-21').days).toEqual(['2026-12-21', '2026-12-22', '2026-12-23'])
-    expect(periodForWeek('2026-12-07').days).toEqual([
-      '2026-12-07',
-      '2026-12-08',
-      '2026-12-09',
-      '2026-12-10',
-      '2026-12-11',
-      '2026-12-12',
+    expect(periodForWeek('2026-08-03').days).toEqual([
+      '2026-08-03',
+      '2026-08-04',
+      '2026-08-05',
+      '2026-08-06',
+      '2026-08-07',
+      '2026-08-08',
     ])
   })
 
@@ -58,7 +68,7 @@ describe('the Hungarian calendar', () => {
 
   it('uses Friday times on Fridays and working Saturdays', () => {
     expect(usesFridayTimes('2026-10-30')).toBe(true)
-    expect(usesFridayTimes('2026-12-12')).toBe(true)
+    expect(usesFridayTimes('2026-08-08')).toBe(true)
     expect(usesFridayTimes('2026-10-29')).toBe(false)
   })
 
